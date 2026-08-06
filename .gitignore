@@ -1,0 +1,57 @@
+ # Python Virtual Environment
+venv/
+env/
+ENV/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment Variables - CRITICAL!
+.env
+.env.production
+.env.local
+.env.*.local
+*.env
+
+# Database files
+instance/
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+
+# Upload directories
+app/uploads/
+uploads/
+media/
+static/uploads/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+logs/
+
+# Deployment
+*.pyc
+*.pid
+*.seed
+
+# Backup files
+*.bak
+*.backup

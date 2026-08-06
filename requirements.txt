@@ -1,0 +1,11 @@
+flask
+flask-sqlalchemy
+psycopg2-binary
+python-dotenv
+flask-admin
+flask-login
+werkzeug
+pillow
+supabase
+flask-migrate
+gunicorn

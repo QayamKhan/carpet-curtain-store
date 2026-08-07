@@ -1,19 +1,21 @@
 from flask import Blueprint, render_template, request, redirect, url_for, flash, session
 from app.models import db, Category, Product, ProductImage
 from app.utils import save_image, delete_image
+from functools import wraps
 import os
 
 admin_bp = Blueprint('admin', __name__, url_prefix='/admin')
 
+
+
 def admin_required(f):
+    @wraps(f)
     def decorated_function(*args, **kwargs):
         if not session.get('admin_logged_in'):
             flash('Please login first', 'error')
             return redirect(url_for('admin.login'))
         return f(*args, **kwargs)
-    decorated_function.__name__ = f.__name__
     return decorated_function
-
 @admin_bp.route('/login', methods=['GET', 'POST'])
 def login():
     if request.method == 'POST':

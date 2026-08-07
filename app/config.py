@@ -14,5 +14,5 @@ class Config:
     MAX_CONTENT_LENGTH = 16 * 1024 * 1024
     ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'gif', 'webp'}
     
-    ADMIN_USERNAME = os.environ.get('ADMIN_USERNAME') or 'admin'
-    ADMIN_PASSWORD = os.environ.get('ADMIN_PASSWORD') or 'admin123'
+    ADMIN_USERNAME = os.environ.get('ADMIN_USERNAME') or 'madina'
+    ADMIN_PASSWORD = os.environ.get('ADMIN_PASSWORD') or '1shams2'

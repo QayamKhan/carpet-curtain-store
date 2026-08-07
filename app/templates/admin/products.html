@@ -1,0 +1,84 @@
+{% extends "admin/base_admin.html" %}
+
+{% block title %}Manage Products{% endblock %}
+
+{% block content %}
+<div class="content-header">
+    <h1><i class="fas fa-box"></i> Products</h1>
+    <a href="/admin/products/add" class="btn-primary"><i class="fas fa-plus"></i> Add Product</a>
+</div>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Image</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in products %}
+            <tr>
+                <td><img src="{{ product.main_image }}" alt="{{ product.name }}" style="width:50px;height:50px;object-fit:cover;border-radius:5px;"></td>
+                <td>{{ product.name }}</td>
+                <td>{{ product.category.name }}</td>
+                <td>${{ product.price }}</td>
+                <td>{{ product.stock_quantity }}</td>
+                <td>
+                    <a href="/admin/products/edit/{{ product.id }}" class="btn-edit"><i class="fas fa-edit"></i></a>
+                    <a href="/admin/products/delete/{{ product.id }}" class="btn-delete" onclick="return confirm('Are you sure?')"><i class="fas fa-trash"></i></a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<style>
+.content-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+.table-container {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    overflow-x: auto;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+th {
+    text-align: left;
+    padding: 12px;
+    background: #f8f9fa;
+    font-weight: 600;
+}
+td {
+    padding: 12px;
+    border-bottom: 1px solid #e9ecef;
+}
+.btn-edit, .btn-delete {
+    padding: 5px 10px;
+    border-radius: 5px;
+    text-decoration: none;
+    margin: 0 3px;
+}
+.btn-edit {
+    background: #e0e7ff;
+    color: #4c51bf;
+}
+.btn-delete {
+    background: #fee;
+    color: #c33;
+}
+</style>
+{% endblock %}

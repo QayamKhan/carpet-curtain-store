@@ -1,0 +1,47 @@
+{% extends "admin/base_admin.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <h1><i class="fas fa-chart-line"></i> Dashboard</h1>
+    
+    <div class="stats-grid">
+        <div class="stat-card" data-aos="fade-up">
+            <div class="stat-icon"><i class="fas fa-box"></i></div>
+            <div class="stat-number">{{ total_products }}</div>
+            <div class="stat-label">Total Products</div>
+        </div>
+        
+        <div class="stat-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="stat-icon"><i class="fas fa-tags"></i></div>
+            <div class="stat-number">{{ total_categories }}</div>
+            <div class="stat-label">Categories</div>
+        </div>
+        
+        <div class="stat-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="stat-icon"><i class="fas fa-star"></i></div>
+            <div class="stat-number">{{ featured_products }}</div>
+            <div class="stat-label">Featured Products</div>
+        </div>
+    </div>
+    
+    <div class="quick-actions">
+        <h2>Quick Actions</h2>
+        <div class="action-buttons">
+            <a href="/admin/products/add" class="btn-primary">
+                <i class="fas fa-plus"></i> Add Product
+            </a>
+            <a href="/admin/categories/add" class="btn-secondary">
+                <i class="fas fa-plus"></i> Add Category
+            </a>
+            <a href="/admin/products" class="btn-secondary">
+                <i class="fas fa-list"></i> View Products
+            </a>
+            <a href="/" class="btn-secondary">
+                <i class="fas fa-eye"></i> View Store
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

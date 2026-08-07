@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Carpet & Curtain Store{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content" data-aos="fade-up">
+        <h1>Welcome to Carpet & Curtain Store</h1>
+        <p>Discover our exquisite collection of handmade carpets and elegant curtains</p>
+        <a href="#categories" class="btn-primary">Explore Now</a>
+    </div>
+</section>
+
+<!-- Categories Section -->
+<section id="categories" class="categories-section">
+    <div class="container">
+        <h2 class="section-title" data-aos="fade-up">Our Categories</h2>
+        <div class="category-grid">
+            {% for category in categories %}
+            <div class="category-card" data-aos="flip-left" data-aos-delay="{{ loop.index * 100 }}">
+                <a href="/category/{{ category.slug }}">
+                    <div class="category-image">
+                        {% if category.image_url %}
+                        <img src="{{ category.image_url }}" alt="{{ category.name }}">
+                        {% else %}
+                        <img src="{{ url_for('static', filename='images/no-image.jpg') }}" alt="{{ category.name }}">
+                        {% endif %}
+                    </div>
+                    <h3>{{ category.name }}</h3>
+                    <p>{{ category.description or 'Explore our collection' }}</p>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Featured Products -->
+<section class="featured-products">
+    <div class="container">
+        <h2 class="section-title" data-aos="fade-up">Featured Products</h2>
+        <div class="product-grid">
+            {% for product in featured_products %}
+            <div class="product-card" data-aos="zoom-in" data-aos-delay="{{ loop.index * 100 }}">
+                <a href="/product/{{ product.slug }}">
+                    <div class="product-image">
+                        <img src="{{ product.main_image }}" alt="{{ product.name }}">
+                        {% if product.discount_price %}
+                        <span class="discount-badge">Sale!</span>
+                        {% endif %}
+                    </div>
+                    <div class="product-info">
+                        <h3>{{ product.name }}</h3>
+                        <p class="price">
+                            {% if product.discount_price %}
+                            <span class="original-price">${{ product.price }}</span>
+                            <span class="discount-price">${{ product.discount_price }}</span>
+                            {% else %}
+                            <span>${{ product.price }}</span>
+                            {% endif %}
+                        </p>
+                        <div class="product-meta">
+                            <span><i class="fas fa-ruler"></i> {{ product.size or 'Various' }}</span>
+                            <span><i class="fas fa-palette"></i> {{ product.color or 'Multiple' }}</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

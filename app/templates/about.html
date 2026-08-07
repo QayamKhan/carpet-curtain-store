@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block title %}About Us - Carpet & Curtain Store{% endblock %}
+
+{% block content %}
+<section class="about-section" data-aos="fade-up">
+    <div class="container">
+        <h1 class="section-title">About Us</h1>
+        
+        <div class="about-content">
+            <div class="about-text" data-aos="fade-right">
+                <h2>Welcome to Carpet & Curtain Store</h2>
+                <p>
+                    We are a premier destination for high-quality carpets and curtains, 
+                    serving customers with excellence since 2020. Our passion for beautiful 
+                    home décor drives us to curate the finest collection of handmade carpets 
+                    and elegant curtains from around the world.
+                </p>
+                
+                <h3>Our Mission</h3>
+                <p>
+                    To provide our customers with exceptional quality products that enhance 
+                    the beauty and comfort of their homes. We believe in combining traditional 
+                    craftsmanship with modern design to create timeless pieces.
+                </p>
+                
+                <h3>Why Choose Us?</h3>
+                <ul class="features-list">
+                    <li><i class="fas fa-check-circle"></i> Premium quality products</li>
+                    <li><i class="fas fa-check-circle"></i> Competitive prices</li>
+                    <li><i class="fas fa-check-circle"></i> Expert guidance and advice</li>
+                    <li><i class="fas fa-check-circle"></i> Fast and secure delivery</li>
+                    <li><i class="fas fa-check-circle"></i> 100% customer satisfaction</li>
+                </ul>
+            </div>
+            
+            <div class="about-image" data-aos="fade-left">
+                <img src="{{ url_for('static', filename='images/about-us.jpg') }}" alt="About Us" onerror="this.src='https://via.placeholder.com/500x400/667eea/white?text=About+Us'">
+            </div>
+        </div>
+        
+        <div class="stats-grid" data-aos="zoom-in">
+            <div class="stat-box">
+                <h3>500+</h3>
+                <p>Happy Customers</p>
+            </div>
+            <div class="stat-box">
+                <h3>1000+</h3>
+                <p>Products Sold</p>
+            </div>
+            <div class="stat-box">
+                <h3>4.9★</h3>
+                <p>Customer Rating</p>
+            </div>
+            <div class="stat-box">
+                <h3>15+</h3>
+                <p>Years of Experience</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+.about-section {
+    padding: 60px 0;
+}
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+.about-text h2 {
+    font-size: 32px;
+    color: #333;
+    margin-bottom: 20px;
+}
+.about-text p {
+    line-height: 1.8;
+    color: #666;
+    margin-bottom: 20px;
+}
+.about-text h3 {
+    color: #764ba2;
+    margin-top: 30px;
+    margin-bottom: 15px;
+}
+.features-list {
+    list-style: none;
+    padding: 0;
+}
+.features-list li {
+    padding: 10px 0;
+    color: #555;
+    font-size: 16px;
+}
+.features-list li i {
+    color: #764ba2;
+    margin-right: 10px;
+}
+.about-image img {
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    margin-top: 60px;
+}
+.stat-box {
+    background: white;
+    padding: 30px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+.stat-box h3 {
+    font-size: 36px;
+    color: #764ba2;
+    margin-bottom: 5px;
+}
+.stat-box p {
+    color: #666;
+}
+@media (max-width: 768px) {
+    .about-content {
+        grid-template-columns: 1fr;
+    }
+    .stats-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+</style>
+{% endblock %}

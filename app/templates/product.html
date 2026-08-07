@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.name }} - Carpet & Curtain Store{% endblock %}
+
+{% block content %}
+<section class="product-detail">
+    <div class="container">
+        <div class="product-detail-grid">
+            <div class="product-gallery" data-aos="fade-right">
+                <div class="main-image">
+                    <img src="{{ product.main_image }}" alt="{{ product.name }}" id="mainProductImage">
+                </div>
+                <div class="thumbnail-grid">
+                    {% for image in product.images %}
+                    <div class="thumbnail" onclick="changeMainImage('{{ image.image_url }}')">
+                        <img src="{{ image.image_url }}" alt="{{ product.name }}">
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <div class="product-info" data-aos="fade-left">
+                <h1>{{ product.name }}</h1>
+                <div class="price-section">
+                    {% if product.discount_price %}
+                    <span class="original-price">${{ product.price }}</span>
+                    <span class="discount-price">${{ product.discount_price }}</span>
+                    {% else %}
+                    <span class="price">${{ product.price }}</span>
+                    {% endif %}
+                </div>
+                
+                <div class="product-specs">
+                    <p><strong>Material:</strong> {{ product.material or 'Not specified' }}</p>
+                    <p><strong>Color:</strong> {{ product.color or 'Multiple options' }}</p>
+                    <p><strong>Size:</strong> {{ product.size or 'Various sizes' }}</p>
+                    <p><strong>Stock:</strong> {{ product.stock_quantity }} units available</p>
+                </div>
+                
+                <div class="product-description">
+                    <h3>Description</h3>
+                    <p>{{ product.description }}</p>
+                </div>
+                
+                <div class="product-actions">
+                    <a href="#" class="btn-primary">View Product Details</a>
+                    <a href="/" class="btn-secondary">Back to Home</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+function changeMainImage(imageUrl) {
+    document.getElementById('mainProductImage').src = imageUrl;
+}
+</script>
+{% endblock %}

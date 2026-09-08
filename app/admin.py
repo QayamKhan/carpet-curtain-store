@@ -7,7 +7,6 @@ import os
 admin_bp = Blueprint('admin', __name__, url_prefix='/admin')
 
 
-
 def admin_required(f):
     @wraps(f)
     def decorated_function(*args, **kwargs):
@@ -16,6 +15,8 @@ def admin_required(f):
             return redirect(url_for('admin.login'))
         return f(*args, **kwargs)
     return decorated_function
+
+
 @admin_bp.route('/login', methods=['GET', 'POST'])
 def login():
     if request.method == 'POST':
@@ -32,11 +33,13 @@ def login():
     
     return render_template('admin/login.html')
 
+
 @admin_bp.route('/logout')
 def logout():
     session.pop('admin_logged_in', None)
     flash('Logged out successfully', 'success')
     return redirect(url_for('admin.login'))
+
 
 @admin_bp.route('/')
 @admin_required
@@ -50,11 +53,13 @@ def dashboard():
                          total_categories=total_categories,
                          featured_products=featured_products)
 
+
 @admin_bp.route('/products')
 @admin_required
 def products():
     products = Product.query.all()
     return render_template('admin/products.html', products=products)
+
 
 @admin_bp.route('/products/add', methods=['GET', 'POST'])
 @admin_required
@@ -111,6 +116,7 @@ def add_product():
     
     return render_template('admin/add_product.html', categories=categories)
 
+
 @admin_bp.route('/products/edit/<int:product_id>', methods=['GET', 'POST'])
 @admin_required
 def edit_product(product_id):
@@ -152,6 +158,7 @@ def edit_product(product_id):
     
     return render_template('admin/edit_product.html', product=product, categories=categories)
 
+
 @admin_bp.route('/products/delete/<int:product_id>')
 @admin_required
 def delete_product(product_id):
@@ -170,11 +177,13 @@ def delete_product(product_id):
     
     return redirect(url_for('admin.products'))
 
+
 @admin_bp.route('/categories')
 @admin_required
 def categories():
     categories = Category.query.all()
     return render_template('admin/categories.html', categories=categories)
+
 
 @admin_bp.route('/categories/add', methods=['GET', 'POST'])
 @admin_required
@@ -204,3 +213,60 @@ def add_category():
             flash(f'Error: {str(e)}', 'error')
     
     return render_template('admin/add_category.html')
+
+
+@admin_bp.route('/categories/edit/<int:category_id>', methods=['GET', 'POST'])
+@admin_required
+def edit_category(category_id):
+    category = Category.query.get_or_404(category_id)
+    
+    if request.method == 'POST':
+        try:
+            name = request.form.get('name')
+            description = request.form.get('description')
+            
+            if name:
+                category.name = name
+                category.slug = name.lower().replace(' ', '-')
+                category.description = description
+            
+            image = request.files.get('image')
+            if image and image.filename:
+                if category.image_url:
+                    delete_image(category.image_url)
+                filename = save_image(image, 'categories')
+                category.image_url = filename
+            
+            db.session.commit()
+            flash('Category updated successfully!', 'success')
+            return redirect(url_for('admin.categories'))
+        except Exception as e:
+            db.session.rollback()
+            flash(f'Error: {str(e)}', 'error')
+    
+    return render_template('admin/edit_category.html', category=category)
+
+
+@admin_bp.route('/categories/delete/<int:category_id>')
+@admin_required
+def delete_category(category_id):
+    category = Category.query.get_or_404(category_id)
+    
+    try:
+        # Check if category has products
+        if category.products:
+            flash('Cannot delete category with products. Delete products first.', 'error')
+            return redirect(url_for('admin.categories'))
+        
+        # Delete category image
+        if category.image_url:
+            delete_image(category.image_url)
+        
+        db.session.delete(category)
+        db.session.commit()
+        flash('Category deleted successfully!', 'success')
+    except Exception as e:
+        db.session.rollback()
+        flash(f'Error: {str(e)}', 'error')
+    
+    return redirect(url_for('admin.categories'))

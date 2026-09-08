@@ -1,0 +1,95 @@
+{% extends "admin/base_admin.html" %}
+
+{% block title %}Edit Category{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h1><i class="fas fa-edit"></i> Edit Category</h1>
+    
+    <form method="POST" enctype="multipart/form-data">
+        <div class="form-group">
+            <label>Category Name *</label>
+            <input type="text" name="name" value="{{ category.name }}" required>
+        </div>
+        
+        <div class="form-group">
+            <label>Description</label>
+            <textarea name="description" rows="5">{{ category.description or '' }}</textarea>
+        </div>
+        
+        <div class="form-group">
+            <label>Category Image</label>
+            <input type="file" name="image" accept="image/*">
+            {% if category.image_url %}
+            <div style="margin-top:10px;">
+                <img src="{{ category.image_url }}" style="width:100px;height:100px;object-fit:cover;border-radius:5px;">
+                <p style="color:#999;font-size:12px;">Current image</p>
+            </div>
+            {% endif %}
+        </div>
+        
+        <div class="form-actions">
+            <button type="submit" class="btn-primary"><i class="fas fa-save"></i> Update Category</button>
+            <a href="{{ url_for('admin.categories') }}" class="btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+
+<style>
+.form-container {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+.form-group {
+    margin-bottom: 20px;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+    color: #333;
+}
+.form-group input, .form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #e2e8f0;
+    border-radius: 5px;
+    font-size: 14px;
+}
+.form-group input:focus, .form-group textarea:focus {
+    outline: none;
+    border-color: #667eea;
+}
+.form-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+.btn-primary {
+    padding: 12px 25px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+}
+.btn-secondary {
+    padding: 12px 25px;
+    background: #e2e8f0;
+    color: #333;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+}
+.btn-primary:hover {
+    background: #5a67d8;
+}
+.btn-secondary:hover {
+    background: #cbd5e0;
+}
+</style>
+{% endblock %}
